@@ -1,177 +1,80 @@
-/* 遮罩层：轻柔的雾面感 */
-#custom-modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(232, 243, 243, 0.6); 
-    backdrop-filter: blur(4px); /* 给主人一点模糊的梦幻感 */
-    z-index: 1000;
-    opacity: 0;
-    transition: opacity 0.3s ease; /* 淡入淡出动画 */
-    display: flex; justify-content: center; align-items: flex-start;
-}
-#custom-modal-overlay.show { opacity: 1; }
 
-/* 弹窗主体 */
-#custom-modal-box {
-    width: 60%; background: white; padding: 2.5em;
-    border-radius: 16px; border: 1px solid #e0eded;
-    box-shadow: 0 10px 40px rgba(90, 141, 141, 0.15);
-    position: relative; margin-top: 10%;
-    transform: translateY(-20px);
-    transition: transform 0.3s ease;
-}
-#custom-modal-overlay.show #custom-modal-box { transform: translateY(0); }
-
-/* --- 带有生命力的标题样式 --- */
-#story-title {
-    color:#859468 !important;
-    font-size:2em;
-    font-weight:300 !important;
-    letter-spacing:0.13em;
-    text-align:center;
-    position:relative;
-    margin-top:25px; 
-    text-shadow: 1px 2px 3px rgba(0,0,0,0.25);
-    animation: breathing-glow 4s ease-in-out infinite;
-}
-
-/* 呼吸动画：让标题透明度轻微变化，产生呼吸感 */
-@keyframes breathing-glow {
-    0%, 100% { opacity: 1; transform: translateY(0); }
-    50% { opacity: 0.9; transform: translateY(-4px); }
-}
-
-/* 装饰性横线的轻微律动 */
-#story-title::after {
-    content:"" ;
-    display:block;
-    width:140px !important;
-    height:3px;
-    background-color:#BBD190;
-    border-radius:2px;
-    transition:width 0.5s ease !important;
-    margin:5px auto 0;
-}
-
-#story-title:hover::after {
-    width:240px !important;
-}
-
-/* --- 全局背景与字体 --- */
-body {
-    background-color:#f7f9f9;
-    color:#445;
-    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-/* --- 故事内容区 (Story) --- */
-#story{
-    max-width:45em;
-    background:white;
-    padding:3px !important;
-    border-radius:10px;
-    border:1.5px dashed #eee;
-    box-shadow:0 4px 15px rgba(0,0,0,0.02);
-}
-#passages{
-    background-color:#e9ede9;
-    padding:5px !important;
-    border:1px solid #d1d9d1;
-    border-radius:5px;
-}
-
-/* 链接样式 - 小清新的灵魂 */
-a{
-    color:#5a8d8d;
-    font-weight: bold;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: 0.3s;
-    -webkit-tap-highlight-color: transparent;
-  outline: none;
-  user-select:none;
-  cursor:pointer;
-}
-a:hover {
-    color: #8bbaba;
-    border-bottom: 1px solid #8bbaba;
-}
-button{
-    -webkit-tap-highlight-color: transparent;
-  outline: none;
-  user-select:none;
-  cursor:pointer;
-}
+/* 侧边栏主体 */
 #ui-bar {
-	background-color:#e9ede9;
-	border-right:1px solid #d1d9d1;
-	text-align:center;
+    background: #111114;
+    border-right: 1px solid #29252b;
+    color: #c5bec5;
+    box-shadow: 5px 0 20px rgba(0,0,0,.35);
 }
-/* 侧边栏内的分割线 */
-#ui-bar hr {
-	border-color: #d1d9d1;
-}
-/* --- 侧边栏按钮 (展开/折叠 & 历史记录) --- */
-button#ui-bar-toggle,
-#ui-bar-history [id|="history"] {
-	background-color:Transparent;
-	color:#666;
-	border:2px dashed #666;
-	border-radius:50%;
-	transition:all 0.3s ease;
-}
-button#ui-bar-toggle{
-    border:none;
-}
-button#ui-bar-toggle:hover{
-    background:none;
-    color:#6b8e23;
-}
-#ui-bar-history [id|="history"]:hover {
-	background-color:#6b8e23;
-	color:#fff;
-	border-color:#6b8e23;
-}
-/* --- 故事标题与作者 --- */
+
+/* 标题区域 */
 #story-title {
-	color: #4a634a;
-	font-weight: 800;
-	margin-bottom: 0.5em;
+    color: #d8c5ca;
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 18px 5px;
+    border-bottom: 1px solid #33272d;
 }
+
+/* 作者 */
 #story-author {
-	color: #888;
-	font-size: 0.9em;
-	margin-top: 0.5em;
+    color: #756970;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
-/* --- 侧边栏菜单 (#menu) --- */
+
+/* 侧边栏菜单 */
 #menu ul {
-	border: none;
-    margin-top: 2em;
+    margin: 15px 0;
 }
-#menu li:not(:first-child) {
-	border-top: none;
+
+#menu li {
+    margin: 5px 8px;
+    border-radius: 4px;
+    overflow: hidden;
 }
+
+/* 菜单链接 */
 #menu li a {
-	background-color: #fff;
-	color: #555;
-	margin: 5px 0;
-	padding: 0.6em;
-	border-radius: 8px;
-    border:1.5px dashed #d1d9d1;
-	text-transform: none;
-	font-size: 0.95em;
-	box-shadow: 0 2px 4px rgba(0,0,0,0.01);
-	transition: all 0.3s ease;
+    display: block;
+    padding: 11px 14px;
+    color: #a9a0a8;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: .2s ease;
 }
-/* 菜单悬停效果 */
+
+/* 鼠标悬停 */
 #menu li a:hover {
-	background-color: #6b8e23;
-	color: #fff !important;
-	border-color: #6b8e23;
-	transform: translateY(-2px);
+    color: #e5cbd0;
+    background: #211a20;
+    border-left-color: #914b60;
+    padding-left: 19px;
 }
-/* --- 响应式适配：手机端布局优化 --- */
-@media screen and (max-width: 768px) {
-	#passages {
-		margin: 10px;
-		padding: 1.2em;
-	}
+
+/* 侧边栏分隔线 */
+#ui-bar hr {
+    border: 0;
+    border-top: 1px solid #30272e;
+    margin: 15px 12px;
+}
+
+/* 菜单按钮 */
+#ui-bar-toggle {
+    background: #19171c;
+    color: #a995a0;
+    border: 1px solid #332a31;
+}
+
+#ui-bar-toggle:hover {
+    color: #e5cbd0;
+    background: #30212a;
+}
+
+/* 侧边栏收起按钮 */
+#ui-bar-history [id] {
+    color: #a9a0a8;
 }
